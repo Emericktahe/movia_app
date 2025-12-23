@@ -1,0 +1,38 @@
+import 'package:moviea_app/ui/bottom_sheets/notice/notice_sheet.dart';
+import 'package:moviea_app/ui/dialogs/info_alert/info_alert_dialog.dart';
+import 'package:moviea_app/ui/views/home/home_view.dart';
+// import 'package:moviea_app/ui/views/startup/startup_view.dart';
+import 'package:stacked/stacked_annotations.dart';
+import 'package:stacked_services/stacked_services.dart';
+import 'package:moviea_app/ui/views/splash_view/splash_view_view.dart';
+import 'package:moviea_app/ui/views/caroussel/caroussel_view.dart';
+import 'package:moviea_app/ui/views/register/register_view.dart';
+import 'package:moviea_app/ui/views/login/login_view.dart';
+// @stacked-import
+
+@StackedApp(
+  routes: [
+    MaterialRoute(page: HomeView),
+    // MaterialRoute(page: StartupView),
+    MaterialRoute(page: SplashViewView),
+    MaterialRoute(page: CarousselView),
+    MaterialRoute(page: RegisterView),
+    MaterialRoute(page: LoginView),
+// @stacked-route
+  ],
+  dependencies: [
+    LazySingleton(classType: BottomSheetService),
+    LazySingleton(classType: DialogService),
+    LazySingleton(classType: NavigationService),
+    // @stacked-service
+  ],
+  bottomsheets: [
+    StackedBottomsheet(classType: NoticeSheet),
+    // @stacked-bottom-sheet
+  ],
+  dialogs: [
+    StackedDialog(classType: InfoAlertDialog),
+    // @stacked-dialog
+  ],
+)
+class App {}
